@@ -86,7 +86,18 @@ repo: https://github.com/Ren4ren/sketch-screen
 
 ---
 
-## 五、下一步待辦
+## 五、參考素材與生圖 Prompt 留底
+
+- **原始手繪參考稿**：`assets/reference-firefox-sketch.jpg`（`Firefox + Amazon` 麥克筆／簽字筆手稿）
+- **概念視覺圖**：`assets/concept-sketch.jpg`
+- **保底極簡美術館風草稿**：`drafts/quiet-gallery-v1.html`
+
+### 給生圖模型（ChatGPT 等）用的英文 Prompt
+> Based on the exact hand-drawn black felt-tip marker and fine-liner pen style of my sketch, draw an upright 16:9 personal lab website inside a hand-drawn Firefox-style browser window on warm off-white paper (#F4F1EA). Keep imperfect organic quadrilateral shapes, soft rounded marker corners (no sharp 90° angles), thick marker borders vs. thin inner lines, solid black marker fills, cross-hatching shading, and one restrained celadon green (#3C5A50) accent. Top tabs: "Ren4ren", "Red Flags Dating", "Prompts". Address bar: "ren4ren.github.io". Inside: airy editorial layout with title "Ren4ren — Left & Right Brain Lab" and two hand-drawn project cards: "Red Flags Dating" (branching path & tiny flag doodle) and "Prompts" (stacked index cards doodle).
+
+---
+
+## 六、下一步待辦
 - [ ] 對照 ChatGPT 產出的手繪概念圖，定案最終主視覺
-- [ ] 確認是否將本資料夾內容初次 commit 並推上 [Ren4ren/sketch-screen](https://github.com/Ren4ren/sketch-screen)
+- [ ] 視需要開啟 GitHub Pages 讓原型可線上檢視
 - [ ] 視需要將「手寫習慣微加工」抽成獨立模組或收進 [Ren4ren/Prompts](https://github.com/Ren4ren/Prompts)

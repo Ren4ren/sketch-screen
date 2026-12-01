@@ -1,0 +1,573 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Ren4ren — Quiet Digital Lab</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500&family=Noto+Sans+TC:wght@300;400;500&family=Noto+Serif+TC:wght@400;500;600&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --bg-paper: #F4F2EE;
+      --bg-stone: #EBE8E1;
+      --ink-primary: #1E1F1C;
+      --ink-secondary: #5A5954;
+      --ink-muted: #76746E;
+      --accent-celadon: #3E5C53;
+      --hairline: rgba(30, 31, 28, 0.13);
+      --hairline-strong: rgba(30, 31, 28, 0.28);
+
+      --font-serif: "Noto Serif TC", "Songti TC", Georgia, serif;
+      --font-sans: "Noto Sans TC", -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+      --font-mono: "IBM Plex Mono", ui-monospace, SFMono-Regular, Menlo, monospace;
+
+      --space-page: clamp(1.25rem, 4vw, 3.5rem);
+      --max-inline: 68rem;
+    }
+
+    *,
+    *::before,
+    *::after {
+      box-sizing: border-box;
+    }
+
+    html {
+      background-color: var(--bg-paper);
+      color: var(--ink-primary);
+      font-family: var(--font-sans);
+      line-height: 1.7;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    body {
+      margin: 0;
+      min-block-size: 100dvb;
+      display: grid;
+      grid-template-rows: auto 1fr auto;
+    }
+
+    .skip-link {
+      position: absolute;
+      inset-block-start: -100%;
+      inset-inline-start: 1rem;
+      padding: 0.5rem 1rem;
+      background: var(--ink-primary);
+      color: var(--bg-paper);
+      font-family: var(--font-mono);
+      font-size: 0.8125rem;
+      text-decoration: none;
+      z-index: 10;
+    }
+
+    .skip-link:focus-visible {
+      inset-block-start: 1rem;
+    }
+
+    :where(a:any-link, button):focus-visible {
+      outline: 2px solid var(--accent-celadon);
+      outline-offset: 3px;
+    }
+
+    .container {
+      inline-size: min(100% - (var(--space-page) * 2), var(--max-inline));
+      margin-inline: auto;
+    }
+
+    /* Header */
+    .site-header {
+      border-block-end: 1px solid var(--hairline);
+      padding-block: 1.25rem;
+    }
+
+    .header-inner {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: safe center;
+      justify-content: space-between;
+      gap: 1rem;
+    }
+
+    .brand {
+      display: flex;
+      align-items: baseline;
+      gap: 0.75rem;
+      text-decoration: none;
+      color: var(--ink-primary);
+    }
+
+    .brand-mark {
+      font-family: var(--font-mono);
+      font-size: 0.875rem;
+      font-weight: 500;
+      letter-spacing: 0.08em;
+    }
+
+    .brand-sub {
+      font-family: var(--font-mono);
+      font-size: 0.75rem;
+      color: var(--ink-muted);
+      letter-spacing: 0.04em;
+    }
+
+    .primary-nav ul {
+      list-style: none;
+      margin: 0;
+      padding: 0;
+      display: flex;
+      flex-wrap: wrap;
+      gap: 1.5rem;
+    }
+
+    .primary-nav a {
+      font-family: var(--font-mono);
+      font-size: 0.8125rem;
+      color: var(--ink-secondary);
+      text-decoration: none;
+      padding-block: 0.25rem;
+      border-block-end: 1px solid transparent;
+      transition: color 0.2s ease, border-color 0.2s ease;
+    }
+
+    .primary-nav a:hover {
+      color: var(--accent-celadon);
+      border-block-end-color: var(--accent-celadon);
+    }
+
+    /* Hero */
+    .hero {
+      padding-block: clamp(3.5rem, 8vw, 6.5rem) clamp(2.5rem, 5vw, 4rem);
+      border-block-end: 1px solid var(--hairline);
+    }
+
+    .eyebrow {
+      font-family: var(--font-mono);
+      font-size: 0.75rem;
+      letter-spacing: 0.1em;
+      color: var(--accent-celadon);
+      margin-block: 0 1.5rem;
+    }
+
+    .hero h1 {
+      font-family: var(--font-serif);
+      font-weight: 500;
+      font-size: clamp(1.85rem, 1.2rem + 2.4vw, 3.1rem);
+      line-height: 1.38;
+      letter-spacing: 0.02em;
+      max-inline-size: 24ch;
+      margin-block: 0 1.5rem;
+    }
+
+    .hero-lead {
+      font-size: clamp(1rem, 0.95rem + 0.25vw, 1.125rem);
+      font-weight: 300;
+      color: var(--ink-secondary);
+      max-inline-size: 54ch;
+      margin-block: 0 2.75rem;
+    }
+
+    .meta-strip {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(13rem, 1fr));
+      gap: 1.25rem 2rem;
+      padding-block-start: 1.75rem;
+      border-block-start: 1px solid var(--hairline);
+    }
+
+    .meta-item dt {
+      font-family: var(--font-mono);
+      font-size: 0.7rem;
+      letter-spacing: 0.09em;
+      color: var(--ink-muted);
+      margin-block-end: 0.35rem;
+    }
+
+    .meta-item dd {
+      margin: 0;
+      font-size: 0.875rem;
+      color: var(--ink-primary);
+    }
+
+    /* Section Header */
+    .section-block {
+      padding-block: clamp(3rem, 6vw, 4.5rem);
+      border-block-end: 1px solid var(--hairline);
+    }
+
+    .section-header {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: baseline;
+      justify-content: space-between;
+      gap: 0.75rem;
+      margin-block-end: 2.25rem;
+    }
+
+    .section-header h2 {
+      font-family: var(--font-mono);
+      font-size: 0.8125rem;
+      font-weight: 500;
+      letter-spacing: 0.08em;
+      color: var(--ink-secondary);
+      margin: 0;
+    }
+
+    .section-note {
+      font-size: 0.8125rem;
+      color: var(--ink-muted);
+      margin: 0;
+    }
+
+    /* Experiment Cards Grid with Subgrid */
+    .artifact-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(min(100%, 22rem), 1fr));
+      grid-auto-rows: auto;
+      gap: 1.5rem;
+    }
+
+    .artifact-card {
+      position: relative;
+      display: grid;
+      grid-template-rows: auto auto 1fr auto;
+      gap: 0.85rem;
+      padding: 1.75rem;
+      border: 1px solid var(--hairline);
+      background-color: transparent;
+      transition: background-color 0.25s ease, border-color 0.25s ease;
+    }
+
+    .artifact-card:has(a.card-link:hover),
+    .artifact-card:has(a.card-link:focus-visible) {
+      background-color: var(--bg-stone);
+      border-color: var(--accent-celadon);
+    }
+
+    .artifact-diagram {
+      display: block;
+      inline-size: 100%;
+      block-size: auto;
+      aspect-ratio: 16 / 7;
+      border-block-end: 1px solid var(--hairline);
+      padding-block-end: 1rem;
+      margin-block-end: 0.25rem;
+    }
+
+    .artifact-meta {
+      display: flex;
+      align-items: baseline;
+      justify-content: space-between;
+      gap: 1rem;
+      font-family: var(--font-mono);
+      font-size: 0.75rem;
+      color: var(--ink-muted);
+    }
+
+    .artifact-index {
+      color: var(--accent-celadon);
+      font-weight: 500;
+    }
+
+    .artifact-card h3 {
+      font-family: var(--font-serif);
+      font-size: 1.35rem;
+      font-weight: 500;
+      line-height: 1.35;
+      margin: 0;
+    }
+
+    .artifact-card h3 a.card-link {
+      color: inherit;
+      text-decoration: none;
+    }
+
+    .artifact-card h3 a.card-link::after {
+      content: "";
+      position: absolute;
+      inset: 0;
+    }
+
+    .artifact-card h3 a.card-link:focus-visible {
+      outline: none;
+    }
+
+    .artifact-desc {
+      margin: 0;
+      font-size: 0.9375rem;
+      font-weight: 300;
+      color: var(--ink-secondary);
+      line-height: 1.75;
+    }
+
+    .artifact-footer {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding-block-start: 0.75rem;
+      font-family: var(--font-mono);
+      font-size: 0.75rem;
+      color: var(--accent-celadon);
+    }
+
+    /* Practice / Dual Brain Section */
+    .practice-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(min(100%, 20rem), 1fr));
+      gap: 2.5rem;
+    }
+
+    .practice-col {
+      padding-inline-start: 1.25rem;
+      border-inline-start: 1px solid var(--hairline-strong);
+    }
+
+    .practice-col h3 {
+      font-family: var(--font-mono);
+      font-size: 0.8125rem;
+      font-weight: 500;
+      letter-spacing: 0.06em;
+      color: var(--accent-celadon);
+      margin-block: 0 0.75rem;
+    }
+
+    .practice-col p {
+      margin: 0;
+      font-size: 0.9375rem;
+      font-weight: 300;
+      color: var(--ink-secondary);
+      line-height: 1.8;
+    }
+
+    /* Footer */
+    .site-footer {
+      padding-block: 2rem 3rem;
+    }
+
+    .footer-inner {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 1rem;
+      font-family: var(--font-mono);
+      font-size: 0.75rem;
+      color: var(--ink-muted);
+    }
+
+    .footer-links {
+      display: flex;
+      gap: 1.5rem;
+    }
+
+    .footer-links a {
+      color: var(--ink-secondary);
+      text-decoration: none;
+    }
+
+    .footer-links a:hover {
+      color: var(--accent-celadon);
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      *,
+      *::before,
+      *::after {
+        transition-duration: 0.01ms !important;
+      }
+    }
+  </style>
+</head>
+<body>
+  <a href="#main-content" class="skip-link">Skip to content</a>
+
+  <header class="site-header">
+    <div class="container header-inner">
+      <a href="#" class="brand">
+        <span class="brand-mark">REN4REN</span>
+        <span class="brand-sub">QUIET DIGITAL LAB</span>
+      </a>
+      <nav class="primary-nav" aria-label="Primary">
+        <ul>
+          <li><a href="#artifacts">Artifacts</a></li>
+          <li><a href="#practice">Practice</a></li>
+          <li><a href="https://github.com/Ren4ren" target="_blank" rel="noopener noreferrer">GitHub</a></li>
+        </ul>
+      </nav>
+    </div>
+  </header>
+
+  <main id="main-content" tabindex="-1">
+    <section class="hero">
+      <div class="container">
+        <p class="eyebrow">MONOGRAPH / INDEX — 2026</p>
+        <h1>在理性結構與詩意直覺之間，做安靜的數位實驗。</h1>
+        <p class="hero-lead">
+          一位游走於動畫與系統工程之間的科技藝術家。這裡不放商業履歷，只收藏互動原型、空間語彙研究與 AI 工作流手稿。
+        </p>
+
+        <dl class="meta-strip">
+          <div class="meta-item">
+            <dt>DISCIPLINE</dt>
+            <dd>Left- &amp; Right-Brain Creative Tech</dd>
+          </div>
+          <div class="meta-item">
+            <dt>MEDIUM</dt>
+            <dd>WebGL · Narrative Systems · AI Workflows</dd>
+          </div>
+          <div class="meta-item">
+            <dt>STATUS</dt>
+            <dd>Ongoing Field Notes &amp; Prototypes</dd>
+          </div>
+        </dl>
+      </div>
+    </section>
+
+    <section id="artifacts" class="section-block">
+      <div class="container">
+        <div class="section-header">
+          <h2>01 / SELECTED ARTIFACTS</h2>
+          <p class="section-note">四件近期實驗——關於物理、敘事與知識結構</p>
+        </div>
+
+        <div class="artifact-grid">
+          <article class="artifact-card">
+            <svg class="artifact-diagram" viewBox="0 0 320 140" fill="none" aria-hidden="true">
+              <rect x="36" y="34" width="248" height="72" stroke="#1E1F1C" stroke-opacity="0.22" stroke-dasharray="3 3"/>
+              <path d="M58 88 H262 M86 88 L108 52 H198 L224 72 H254 V88" stroke="#1E1F1C" stroke-width="1.2"/>
+              <circle cx="104" cy="92" r="16" stroke="#3E5C53" stroke-width="1.4"/>
+              <circle cx="220" cy="92" r="16" stroke="#3E5C53" stroke-width="1.4"/>
+              <line x1="160" y1="20" x2="160" y2="120" stroke="#1E1F1C" stroke-opacity="0.15"/>
+            </svg>
+            <div>
+              <div class="artifact-meta">
+                <span class="artifact-index">EXP.01</span>
+                <span>Three.js · Web Audio</span>
+              </div>
+              <h3><a href="#artifacts" class="card-link">Expedition Vehicle</a></h3>
+            </div>
+            <p class="artifact-desc">
+              在瀏覽器中以純程式碼建構的 1970 年代越野載具。包含程式化風化貼圖、可動機械結構，以及即時合成的引擎聲響。
+            </p>
+            <div class="artifact-footer">
+              <span>LOCAL PROTOTYPE</span>
+              <span aria-hidden="true">Inspect →</span>
+            </div>
+          </article>
+
+          <article class="artifact-card">
+            <svg class="artifact-diagram" viewBox="0 0 320 140" fill="none" aria-hidden="true">
+              <rect x="44" y="26" width="232" height="88" stroke="#1E1F1C" stroke-width="1.2"/>
+              <line x1="121" y1="26" x2="121" y2="114" stroke="#1E1F1C" stroke-opacity="0.22"/>
+              <line x1="199" y1="26" x2="199" y2="114" stroke="#1E1F1C" stroke-opacity="0.22"/>
+              <line x1="44" y1="55" x2="276" y2="55" stroke="#1E1F1C" stroke-opacity="0.22"/>
+              <line x1="44" y1="85" x2="276" y2="85" stroke="#1E1F1C" stroke-opacity="0.22"/>
+              <circle cx="121" cy="55" r="5" fill="#3E5C53"/>
+              <circle cx="199" cy="85" r="5" stroke="#3E5C53" stroke-width="1.4"/>
+            </svg>
+            <div>
+              <div class="artifact-meta">
+                <span class="artifact-index">EXP.02</span>
+                <span>AI Skill · Film Language</span>
+              </div>
+              <h3><a href="https://github.com/Ren4ren/cinematic-ui" target="_blank" rel="noopener noreferrer" class="card-link">Cinematic UI</a></h3>
+            </div>
+            <p class="artifact-desc">
+              讓 AI 像電影導演一樣思考的網頁設計工作流。先解析真實電影的鏡位與空間敘事，再轉譯成頁面的視覺節奏。
+            </p>
+            <div class="artifact-footer">
+              <span>GITHUB REPOSITORY</span>
+              <span aria-hidden="true">Inspect →</span>
+            </div>
+          </article>
+
+          <article class="artifact-card">
+            <svg class="artifact-diagram" viewBox="0 0 320 140" fill="none" aria-hidden="true">
+              <circle cx="70" cy="70" r="5" fill="#1E1F1C"/>
+              <path d="M75 70 C115 70, 120 38, 160 38 C200 38, 210 50, 250 50" stroke="#1E1F1C" stroke-width="1.2"/>
+              <path d="M75 70 C115 70, 125 102, 168 102 C208 102, 215 88, 250 88" stroke="#3E5C53" stroke-width="1.4" stroke-dasharray="4 3"/>
+              <circle cx="160" cy="38" r="4" stroke="#1E1F1C" stroke-width="1.2"/>
+              <circle cx="168" cy="102" r="4" stroke="#3E5C53" stroke-width="1.2"/>
+              <circle cx="250" cy="50" r="4" fill="#1E1F1C"/>
+              <circle cx="250" cy="88" r="4" fill="#3E5C53"/>
+            </svg>
+            <div>
+              <div class="artifact-meta">
+                <span class="artifact-index">EXP.03</span>
+                <span>Interactive Narrative</span>
+              </div>
+              <h3><a href="https://github.com/Ren4ren/red-flags-game" target="_blank" rel="noopener noreferrer" class="card-link">Red Flags Dating</a></h3>
+            </div>
+            <p class="artifact-desc">
+              將親密關係中微妙的心理警訊拆解為分支系統，透過對話與選擇觀察人際直覺如何被細微線索牽引。
+            </p>
+            <div class="artifact-footer">
+              <span>GITHUB PAGES</span>
+              <span aria-hidden="true">Inspect →</span>
+            </div>
+          </article>
+
+          <article class="artifact-card">
+            <svg class="artifact-diagram" viewBox="0 0 320 140" fill="none" aria-hidden="true">
+              <line x1="60" y1="38" x2="260" y2="38" stroke="#1E1F1C" stroke-opacity="0.25"/>
+              <line x1="60" y1="70" x2="220" y2="70" stroke="#3E5C53" stroke-width="1.4"/>
+              <line x1="60" y1="102" x2="244" y2="102" stroke="#1E1F1C" stroke-opacity="0.25"/>
+              <circle cx="110" cy="38" r="3.5" fill="#1E1F1C"/>
+              <circle cx="176" cy="70" r="4.5" fill="#3E5C53"/>
+              <circle cx="142" cy="102" r="3.5" fill="#1E1F1C"/>
+              <path d="M110 38 L176 70 L142 102" stroke="#1E1F1C" stroke-opacity="0.35"/>
+            </svg>
+            <div>
+              <div class="artifact-meta">
+                <span class="artifact-index">EXP.04</span>
+                <span>Knowledge System · Prompts</span>
+              </div>
+              <h3><a href="https://github.com/Ren4ren/Prompts" target="_blank" rel="noopener noreferrer" class="card-link">LLM Wiki &amp; Prompts</a></h3>
+            </div>
+            <p class="artifact-desc">
+              把零散靈感、書摘與社群收藏自動編織成個人知識圖譜的資料管線，以及背後的提示詞結構筆記。
+            </p>
+            <div class="artifact-footer">
+              <span>SYSTEMS &amp; ARCHIVE</span>
+              <span aria-hidden="true">Inspect →</span>
+            </div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <section id="practice" class="section-block">
+      <div class="container">
+        <div class="section-header">
+          <h2>02 / DUAL-HEMISPHERE PRACTICE</h2>
+          <p class="section-note">創作方法論</p>
+        </div>
+
+        <div class="practice-grid">
+          <div class="practice-col">
+            <h3>RIGHT BRAIN / 感知與敘事</h3>
+            <p>
+              源自多年動畫與視覺敘事訓練——在意節奏、空氣感、留白與角色之間難以言喻的微妙張力。技術在這裡不是炫技，而是用來承載情緒與空間的媒介。
+            </p>
+          </div>
+          <div class="practice-col">
+            <h3>LEFT BRAIN / 結構與系統</h3>
+            <p>
+              著迷於把混沌的點子收斂成可運作的系統：程式化材質、聲音合成、AI 代理工作流與自動化知識庫，讓每一次發散都能沉澱成可複用的原型。
+            </p>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container footer-inner">
+      <span>REN4REN — QUIET DIGITAL LAB (PREVIEW DRAFT)</span>
+      <div class="footer-links">
+        <a href="https://github.com/Ren4ren" target="_blank" rel="noopener noreferrer">GitHub</a>
+        <a href="#artifacts">Top</a>
+      </div>
+    </div>
+  </footer>
+</body>
+</html>
