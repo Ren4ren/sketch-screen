@@ -17,8 +17,29 @@ repo: https://github.com/Ren4ren/sketch-screen
 - **氣質目標**：出塵、安靜、擺脫遊戲與影視娛樂感
 - **第一階段收錄作品**：
   1. [Red Flags Dating](https://github.com/Ren4ren/red-flags-game)
-  2. [Prompts](https://github.com/Ren4ren/Prompts)
+  2. [Slow-n-Stick](https://github.com/Ren4ren/slow-n-stick)
 - **參考調性網站**：[Walton Family Foundation — Opportunity](https://opportunity.waltonfamilyfoundation.org/)
+
+---
+
+### Where It All Began
+
+![手繪 Firefox 與 Amazon 介面，紙面下方寫著 Firefox + Amazon](assets/original-sketch.jpg)
+
+*Firefox + Amazon — circa 2010–2012, United Kingdom (estimated).*
+
+A hand-drawn browser interface, probably from my time studying in the UK. Rediscovered in December 2026, it became the starting point for sketch-screen — a small experiment in bringing the subtle imperfections of human handwriting and drawing into digital interfaces through code.
+
+## 研究與原型
+
+[HTML Preview](https://htmlpreview.github.io/?https://github.com/Ren4ren/sketch-screen/blob/main/index.html) 使用概念圖與 HTML 疊字。
+
+- [原始手稿分析](docs/original-sketch-analysis.md)
+- [手寫文字微加工規格](docs/handwriting-spec.md)
+- [手繪 UI 幾何規格](docs/handdrawn-ui-spec.md)
+- [原型開發筆記](docs/development-notes.md)
+
+這是為個人品牌網站開始的小型視覺實驗，探索如何用細微的不規則性保留手寫與手繪的質感。[Slow-n-Stick](https://github.com/Ren4ren/slow-n-stick) 則以 Bionic Reading、良性摩擦、Emoji 替代、詞序異常和動態排版探索閱讀中的停頓。兩個獨立專案都在探索有意識設計的不完美（Intentional Imperfection）。對記憶、注意力或親切感的影響仍待驗證。
 
 ---
 
@@ -68,7 +89,7 @@ repo: https://github.com/Ren4ren/sketch-screen
 
 ---
 
-## 四、程式化「手寫習慣微加工」實驗（可延伸至 `Prompts`）
+## 四、程式化「手寫習慣微加工」實驗（可延伸至 `Slow-n-Stick`）
 
 核心想法：與其花大錢買手寫字型，不如拿高識別度的開源字體（如 `Chiron GoRound TC Variable`），用輕量 JS + CSS 模擬人類書寫的細微慣性，在不破壞可讀性的前提下做出「人手溫度」。
 
@@ -88,8 +109,9 @@ repo: https://github.com/Ren4ren/sketch-screen
 
 ## 五、參考素材與生圖 Prompt 留底
 
-- **原始手繪參考稿**：`assets/reference-firefox-sketch.jpg`（`Firefox + Amazon` 麥克筆／簽字筆手稿）
-- **概念視覺圖**：`assets/concept-sketch.jpg`
+- **原始手稿照片**：[original-sketch.jpg](assets/original-sketch.jpg)
+- **既有手繪參考檔**：[reference-firefox-sketch.jpg](assets/reference-firefox-sketch.jpg)
+- **原型使用的概念視覺圖**：[concept-sketch.jpg](assets/concept-sketch.jpg)
 - **保底極簡美術館風草稿**：`drafts/quiet-gallery-v1.html`
 
 ### 給生圖模型（ChatGPT 等）用的英文 Prompt
@@ -99,5 +121,6 @@ repo: https://github.com/Ren4ren/sketch-screen
 
 ## 六、下一步待辦
 - [ ] 對照 ChatGPT 產出的手繪概念圖，定案最終主視覺
+- [ ] 後續更新概念圖分頁及卡片內的舊字樣 `Prompts`。上方生圖 Prompt 保留原始紀錄。
 - [ ] 視需要開啟 GitHub Pages 讓原型可線上檢視
-- [ ] 視需要將「手寫習慣微加工」抽成獨立模組或收進 [Ren4ren/Prompts](https://github.com/Ren4ren/Prompts)
+- [ ] 視需要將「手寫習慣微加工」抽成獨立模組或收進 [Ren4ren/slow-n-stick](https://github.com/Ren4ren/slow-n-stick)
