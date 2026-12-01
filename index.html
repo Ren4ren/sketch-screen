@@ -1,0 +1,370 @@
+﻿<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Ren4ren — Left &amp; Right Brain Lab</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500&family=Iansui&family=Noto+Sans+TC:wght@300;400;500&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fontsource-variable/chiron-goround-tc@latest/index.css">
+  <style>
+    @font-face {
+      font-family: "StarPandaKids";
+      src: url("https://cdn.jsdelivr.net/gh/cyberinkflow/StarPandaKidsFonts@main/StarPandaKidsBeta2.1.otf") format("opentype");
+      font-weight: normal;
+      font-style: normal;
+      font-display: swap;
+    }
+
+    :root {
+      --bg-paper: #F3F0E8;
+      --ink: #1B1C19;
+      --ink-soft: #3D3C38;
+      --accent-celadon: #3C5A50;
+      --font-active: "Chiron GoRound TC Variable", "Noto Sans TC", sans-serif;
+      --font-mono: "IBM Plex Mono", ui-monospace, monospace;
+    }
+
+    *,
+    *::before,
+    *::after {
+      box-sizing: border-box;
+    }
+
+    html {
+      background-color: var(--bg-paper);
+      color: var(--ink);
+      font-family: var(--font-active);
+      -webkit-font-smoothing: antialiased;
+    }
+
+    body {
+      margin: 0;
+      min-block-size: 100dvb;
+      display: grid;
+      place-items: center;
+      gap: 1rem;
+      padding: clamp(0.5rem, 2vw, 2rem);
+    }
+
+    :where(a:any-link, button):focus-visible {
+      outline: 2.5px solid var(--accent-celadon);
+      outline-offset: 2px;
+      border-radius: 6px;
+    }
+
+    .stage {
+      position: relative;
+      inline-size: min(100%, 70rem);
+      aspect-ratio: 16 / 9;
+      container-type: inline-size;
+    }
+
+    .artwork {
+      display: block;
+      inline-size: 100%;
+      block-size: 100%;
+      object-fit: contain;
+      mix-blend-mode: multiply;
+      user-select: none;
+      pointer-events: none;
+    }
+
+    .hotspot {
+      position: absolute;
+      text-decoration: none;
+      color: inherit;
+      border-radius: 12px;
+      transition: background-color 0.2s ease, box-shadow 0.2s ease;
+    }
+
+    .hotspot:hover,
+    .hotspot:focus-visible {
+      background-color: rgba(60, 90, 80, 0.08);
+      box-shadow: inset 0 0 0 2px rgba(60, 90, 80, 0.45);
+    }
+
+    .tab-rfd {
+      inset-inline-start: 32.8%;
+      inset-block-start: 20.4%;
+      inline-size: 18.8%;
+      block-size: 5.5%;
+    }
+
+    .tab-prompts {
+      inset-inline-start: 51.8%;
+      inset-block-start: 20.4%;
+      inline-size: 13.8%;
+      block-size: 5.5%;
+    }
+
+    .card-rfd {
+      inset-inline-start: 26.8%;
+      inset-block-start: 41.8%;
+      inline-size: 22.8%;
+      block-size: 40.5%;
+    }
+
+    .card-prompts {
+      inset-inline-start: 51.4%;
+      inset-block-start: 41.8%;
+      inline-size: 22.8%;
+      block-size: 40.5%;
+    }
+
+    .hero-zh {
+      position: absolute;
+      inset-inline-start: 22%;
+      inset-inline-end: 22%;
+      inset-block-start: 37.2%;
+      text-align: center;
+      font-family: var(--font-active);
+      font-size: clamp(0.85rem, 1.85cqi, 1.35rem);
+      color: var(--ink);
+      pointer-events: none;
+      margin: 0;
+    }
+
+    .card-copy {
+      position: absolute;
+      inset-inline-start: 28.6%;
+      inset-block-start: 65.8%;
+      inline-size: 19.2%;
+      block-size: 14.5%;
+      background-color: var(--bg-paper);
+      padding: 0.2cqi 0.35cqi;
+      font-family: var(--font-active);
+      font-size: clamp(0.76rem, 1.48cqi, 1.15rem);
+      line-height: 1.5;
+      color: var(--ink-soft);
+      pointer-events: none;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+    }
+
+    .card-copy.prompts-copy {
+      inset-inline-start: 53.2%;
+    }
+
+    .card-copy p {
+      margin: 0;
+    }
+
+    .card-copy .open-hint {
+      font-family: var(--font-mono);
+      font-size: clamp(0.55rem, 0.88cqi, 0.72rem);
+      color: var(--accent-celadon);
+      font-weight: 500;
+    }
+
+    /* Hand-habit character micro-variation styles */
+    .hand-char {
+      display: inline-block;
+      transition: transform 0.25s ease, opacity 0.25s ease, font-weight 0.25s ease;
+    }
+
+    .hand-mode-on .hand-char {
+      transform: translateY(var(--dy, 0px)) rotate(var(--rot, 0deg)) scale(var(--sc, 1));
+      font-weight: var(--wt, 400);
+      opacity: var(--op, 1);
+      margin-inline-end: var(--sp, 0em);
+    }
+
+    /* Preview controls bar */
+    .controls-bar {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: center;
+      gap: 0.5rem;
+      padding: 0.6rem 1rem;
+      border: 1px solid rgba(27, 28, 25, 0.16);
+      border-radius: 999px;
+      background-color: rgba(255, 255, 255, 0.45);
+      font-family: var(--font-mono);
+      font-size: 0.75rem;
+    }
+
+    .controls-label {
+      color: var(--ink-soft);
+      margin-inline-end: 0.2rem;
+    }
+
+    .ctrl-sep {
+      inline-size: 1px;
+      block-size: 1rem;
+      background: rgba(27, 28, 25, 0.18);
+      margin-inline: 0.35rem;
+    }
+
+    .ctrl-btn {
+      appearance: none;
+      border: 1px solid rgba(27, 28, 25, 0.22);
+      background: transparent;
+      color: var(--ink);
+      padding: 0.28rem 0.75rem;
+      border-radius: 999px;
+      font-family: inherit;
+      font-size: 0.75rem;
+      cursor: pointer;
+      transition: background-color 0.18s ease, color 0.18s ease, border-color 0.18s ease;
+    }
+
+    .ctrl-btn[aria-pressed="true"] {
+      background-color: var(--accent-celadon);
+      border-color: var(--accent-celadon);
+      color: #F3F0E8;
+    }
+
+    .visually-hidden {
+      position: absolute;
+      inline-size: 1px;
+      block-size: 1px;
+      overflow: hidden;
+      clip-path: inset(50%);
+      white-space: nowrap;
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      .hotspot,
+      .ctrl-btn,
+      .hand-char {
+        transition: none;
+      }
+    }
+  </style>
+</head>
+<body class="hand-mode-on">
+  <main class="stage">
+    <h1 class="visually-hidden">Ren4ren — Left &amp; Right Brain Lab</h1>
+
+    <img
+      class="artwork"
+      src="assets/concept-sketch.jpg"
+      alt="手繪麥克筆風格的 Ren4ren 實驗室瀏覽器介面，包含 Red Flags Dating 與 Prompts 兩張作品卡片"
+    >
+
+    <a class="hotspot tab-rfd" href="https://github.com/Ren4ren/red-flags-game" target="_blank" rel="noopener noreferrer" aria-label="Open Red Flags Dating on GitHub"></a>
+    <a class="hotspot tab-prompts" href="https://github.com/Ren4ren/Prompts" target="_blank" rel="noopener noreferrer" aria-label="Open Prompts on GitHub"></a>
+
+    <p class="hero-zh" data-hand-text aria-label="在理性結構與手繪直覺之間，做安靜的數位實驗。">在理性結構與手繪直覺之間，做安靜的數位實驗。</p>
+
+    <div class="card-copy" aria-hidden="true">
+      <p data-hand-text>把關係裡的微妙警訊，拆成可遊玩的對話分支。</p>
+      <span class="open-hint">GitHub Pages →</span>
+    </div>
+
+    <div class="card-copy prompts-copy" aria-hidden="true">
+      <p data-hand-text>把抽象的創作直覺，轉譯成機器理解的結構。</p>
+      <span class="open-hint">Repository →</span>
+    </div>
+
+    <a class="hotspot card-rfd" href="https://github.com/Ren4ren/red-flags-game" target="_blank" rel="noopener noreferrer" aria-label="Red Flags Dating — 前往 GitHub 專案"></a>
+    <a class="hotspot card-prompts" href="https://github.com/Ren4ren/Prompts" target="_blank" rel="noopener noreferrer" aria-label="Prompts — 前往 GitHub 專案"></a>
+  </main>
+
+  <div class="controls-bar" role="group" aria-label="字體與手寫微加工試穿">
+    <span class="controls-label">字體：</span>
+    <button type="button" class="ctrl-btn font-btn" aria-pressed="true" data-font='"Chiron GoRound TC Variable", "Noto Sans TC", sans-serif'>
+      昭源環方 (可變字重)
+    </button>
+    <button type="button" class="ctrl-btn font-btn" aria-pressed="false" data-font='"Iansui", "Noto Sans TC", sans-serif'>
+      芫荽體 Iansui
+    </button>
+    <button type="button" class="ctrl-btn font-btn" aria-pressed="false" data-font='"StarPandaKids", "Noto Sans TC", sans-serif'>
+      星光小熊貓體
+    </button>
+
+    <span class="ctrl-sep" aria-hidden="true"></span>
+
+    <button type="button" class="ctrl-btn" id="hand-toggle" aria-pressed="true">
+      手寫微加工：開
+    </button>
+  </div>
+
+  <script>
+    // Deterministic pseudo-random helper so characters stay consistent across reloads
+    function seededNoise(i) {
+      const x = Math.sin(i * 12.9898 + 78.233) * 43758.5453;
+      return x - Math.floor(x);
+    }
+
+    // Apply restrained, wrist-driven handwriting habits:
+    // 1. Smooth sine-wave baseline drift (wrist movement, not random jitter)
+    // 2. Subtle ink density variation (0.85..1.0)
+    // 3. Restrained micro-tilt (±1.2deg)
+    // 4. Gentle opening firmness, trailing lightness, and snug punctuation
+    document.querySelectorAll('[data-hand-text]').forEach((el, blockIdx) => {
+      const text = el.textContent.trim();
+      const chars = Array.from(text);
+      const len = chars.length;
+      el.textContent = '';
+
+      const phase = blockIdx * 1.7;
+
+      chars.forEach((ch, idx) => {
+        const span = document.createElement('span');
+        span.className = 'hand-char';
+        span.setAttribute('aria-hidden', 'true');
+        span.textContent = ch;
+
+        const r1 = seededNoise(blockIdx * 97 + idx * 13 + 1) - 0.5;
+        const r2 = seededNoise(blockIdx * 53 + idx * 29 + 7) - 0.5;
+        const isPunct = ch === '。' || ch === '，' || ch === '、';
+
+        // Smooth continuous wrist wave for baseline drift (-1.2px..+1.2px)
+        let dy = Math.sin(idx * 0.48 + phase) * 1.15;
+        let rot = r1 * 2.3;                  // ±1.15deg restrained micro-tilt
+        let opacity = 0.92 + r2 * 0.16;      // 0.84..1.0 ink density
+        let scale = 1;
+        let weight = Math.round(405 + r2 * 30);
+        let sp = 0;
+
+        if (idx === 0) {
+          scale = 1.08;
+          weight = 490;
+          opacity = 1;
+          rot = -0.9;
+        } else if (idx >= len - 2 && !isPunct) {
+          scale = 0.95;
+          weight = 320;
+          opacity = 0.85;
+        }
+
+        if (isPunct) {
+          span.style.marginInlineStart = '-0.18em';
+          dy += 0.8;
+          rot = 0;
+        }
+
+        span.style.setProperty('--sc', scale.toFixed(3));
+        span.style.setProperty('--wt', String(weight));
+        span.style.setProperty('--op', Math.min(1, Math.max(0.84, opacity)).toFixed(2));
+        span.style.setProperty('--rot', `${rot.toFixed(2)}deg`);
+        span.style.setProperty('--dy', `${dy.toFixed(2)}px`);
+        span.style.setProperty('--sp', `${sp}em`);
+
+        el.appendChild(span);
+      });
+    });
+
+    const fontButtons = Array.from(document.querySelectorAll('.font-btn'));
+    fontButtons.forEach((btn) => {
+      btn.addEventListener('click', () => {
+        document.documentElement.style.setProperty('--font-active', btn.dataset.font);
+        fontButtons.forEach((b) => b.setAttribute('aria-pressed', String(b === btn)));
+      });
+    });
+
+    const handToggle = document.getElementById('hand-toggle');
+    handToggle.addEventListener('click', () => {
+      const isOn = document.body.classList.toggle('hand-mode-on');
+      handToggle.setAttribute('aria-pressed', String(isOn));
+      handToggle.textContent = isOn ? '手寫微加工：開' : '手寫微加工：關';
+    });
+  </script>
+</body>
+</html>
+
